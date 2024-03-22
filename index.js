@@ -42,7 +42,10 @@ GROUP BY
   Cards.border_small,
   Cards.border_big,
   Cards.img_small,
-  Cards.img_big;
+  Cards.img_big
+ORDER BY 
+  Cards.CardsID DESC;
+
 `
   const result = await db.query(query)
   res.send(result.rows)
