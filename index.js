@@ -32,6 +32,8 @@ app.get('/', (req, res) => {
   res.send('Hello Kaokitka!');
 });
 
+//get cards
+
 app.get('/cards', async (req, res) => {
   const query = `SELECT 
     Cards.CardsID,
@@ -87,26 +89,40 @@ app.get('/getusers', async (req, res) => {
   }
 });
 
+
+//login
 app.post('/user', (req, res) => {
   // Aquí puedes acceder a los datos enviados en el cuerpo de la solicitud
-  const { username, password } = req.body;
-  console.log(req.body);
+  const { username, password, localStorage } = req.body;
 
-  // Llama a la función verifyifexist para verificar si el usuario existe
+  // Llama a la función verifyifokay para verificar si el usuario existe
   const userExists = verifyifokay(DBusers, username, password);
-  console.log("stingfy" +JSON.stringify(DBusers, null, 2));
+  const storedUsername = localStorage;
 
   if (userExists) {
-    // Si el usuario existe, envía una respuesta adecuada
-    res.send('Usuario existe');
+    // Si el usuario existe, verifica si coincide con el usuario almacenado en localStorage
+   
+    console.log("localstorage: " + storedUsername);
+    res.send(true);
+
+    if (storedUsername && storedUsername === username) {
+      // Si coincide, envía una respuesta adecuada
+      res.send(true);
+  
+      
+    } else {
+      // Si no coincide, envía una respuesta informando que la autenticación falló
+      res.send(false);
+    }
   } else {
-    // Si el usuario no existe, envía una respuesta adecuada
-    res.send('Usuario no existe');
+    // Si el usuario no existe, envía una respuesta informando que el usuario no existe
+    res.send(false);
   }
 });
 
 
 
+//register
 app.post('/register', async (req, res) => {
   // Aquí puedes acceder a los datos enviados en el cuerpo de la solicitud
   const { username, password, email } = req.body;
