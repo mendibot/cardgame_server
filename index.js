@@ -93,7 +93,7 @@ app.post('/user', (req, res) => {
   console.log(req.body);
 
   // Llama a la función verifyifexist para verificar si el usuario existe
-  const userExists = verifyifexist(DBusers, username, password);
+  const userExists = verifyifokay(DBusers, username, password);
   console.log("stingfy" +JSON.stringify(DBusers, null, 2));
 
   if (userExists) {
@@ -105,10 +105,42 @@ app.post('/user', (req, res) => {
   }
 });
 
+
+
+app.post('/register', async (req, res) => {
+  // Aquí puedes acceder a los datos enviados en el cuerpo de la solicitud
+  const { username, password, email } = req.body;
+  console.log(req.body);
+  console.log("registrando");
+
+  // Llama a la función verifyifexist para verificar si el usuario existe
+  const userExists = verifyifexist(DBusers, username);
+  
+  if (userExists) {
+    // Si el usuario existe, envía una respuesta adecuada
+    res.send('Usuario ya existe');
+  } else {
+    console.log("Registrando...");
+
+    const query = `
+      INSERT INTO users (username, password, email)
+      VALUES ('${username}', '${password}', '${email}');
+    `;
+
+    try {
+      const result = await db.query(query);
+      res.send('Usuario registrado exitosamente');
+    } catch (error) {
+      console.error("Error al registrar usuario:", error);
+      res.status(500).send("Error al registrar usuario");
+    }
+  }
+});
+
+
 app.listen(port, () => {
   console.log(`Kaotika app listening on port ${port}`);
 });
-
 
 
 
@@ -138,7 +170,7 @@ function createUsers(users) {
   return createdUsers;
 }
 
-function verifyifexist(DBusers, loginUsername, loginPassword) {
+function verifyifokay(DBusers, loginUsername, loginPassword) {
   // Verificar si los elementos del DOM para el nombre de usuario y la contraseña existen
   if (!loginUsername || !loginPassword) {
     console.error("Error: Falta nombre de usuario o contraseña");
@@ -167,6 +199,35 @@ function verifyifexist(DBusers, loginUsername, loginPassword) {
   console.log("Credenciales inválidas");
   return false;
 } 
+
+function verifyifexist(DBusers, loginUsername) {
+  // Verificar si los elementos del DOM para el nombre de usuario y la contraseña existen
+  if (!loginUsername) {
+    console.error("Error: Falta nombre de usuario");
+    return false;
+  }
+
+  // Iterar sobre todos los usuarios de la base de datos
+  for (let i = 0; i < DBusers.length; i++) {
+    const user = DBusers[i]; // Accede directamente al usuario como un objeto
+
+    // Verificar si cada elemento del array DBusers es un objeto con las propiedades requeridas
+    if (!user || typeof user !== "object" || !user.username) {
+      console.error("Error: Los objetos de 'DBusers' deben tener la propiedad 'username'");
+      return false;
+    }
+
+    // Comprobar la coincidencia del nombre de usuario
+    if (user.username === loginUsername) {
+      console.log("Usuario ya existe:", user);
+      return true;
+    }
+  }
+
+  console.log("Usuario no existe");
+  return false;
+} 
+
 
 
 
