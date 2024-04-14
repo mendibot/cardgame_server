@@ -6,6 +6,7 @@ import bodyParser from "body-parser";
 const app = express();
 const port = 3000;
 let DBusers;
+let nombreUsuario;
 
 
 // Middleware para permitir CORS
@@ -90,14 +91,34 @@ app.get('/getusers', async (req, res) => {
 });
 
 
+/////////////////////GET DEL ENEMY///////////////////
+
+app.get('/getEnemies', async (req, res) => {
+  const query = `
+  SELECT * FROM users WHERE username !=
+  '${nombreUsuario}';
+`;
+  try {
+    const result = await db.query(query);
+    res.send(result.rows);
+  } catch (error) {
+    console.error("Error al obtener usuarios:", error);
+    res.status(500).send("Error al obtener usuarios");
+  }
+});
+
+////////////////////////////////////////////////////////
 //login
 app.post('/user', (req, res) => {
   // Aquí puedes acceder a los datos enviados en el cuerpo de la solicitud
   const { username, password, localStorage } = req.body;
 
+
   // Llama a la función verifyifokay para verificar si el usuario existe
   const userExists = verifyifokay(DBusers, username, password);
   const storedUsername = localStorage;
+  nombreUsuario = username; ////para los enemies el query
+  console.log(nombreUsuario);
 
   if (userExists) {
     // Si el usuario existe, verifica si coincide con el usuario almacenado en localStorage
@@ -119,7 +140,6 @@ app.post('/user', (req, res) => {
     res.send(false);
   }
 });
-
 
 
 //register
@@ -152,6 +172,7 @@ app.post('/register', async (req, res) => {
     }
   }
 });
+
 
 
 app.listen(port, () => {
