@@ -95,7 +95,7 @@ app.get('/getusers', async (req, res) => {
 
 app.get('/getEnemies', async (req, res) => {
   const query = `
-  SELECT * FROM users WHERE username !=
+  SELECT username FROM users WHERE username !=
   '${nombreUsuario}';
 `;
   try {
