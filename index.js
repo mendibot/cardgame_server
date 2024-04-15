@@ -72,7 +72,7 @@ app.get('/cards', async (req, res) => {
     Cards.img_small,
     Cards.img_big
   ORDER BY 
-    Cards.CardsID DESC;
+    Cards.CardsID;
   `;
   const result = await db.query(query);
   res.send(result.rows);
