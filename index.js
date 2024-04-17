@@ -2,9 +2,12 @@ import express from 'express';
 import * as db from './db/conexion.js';
 import User from './User.js';
 import bodyParser from "body-parser";
+import mongoose from 'mongoose';
+
+const mongodbRoute = process.env.MG_HOST;
 
 const app = express();
-const port = 3000;
+const PORT = process.env.PORT || 3000;
 let DBusers;
 let nombreUsuario;
 
@@ -175,11 +178,24 @@ app.post('/register', async (req, res) => {
 
 
 
-app.listen(port, () => {
-  console.log(`Kaotika app listening on port ${port}`);
-});
 
 
+async function start(){
+  try{
+     
+      await mongoose.connect(mongodbRoute);
+      app.listen( PORT, () => {
+          console.log(`Api is running on port ${PORT}`);
+      })
+      console.log(`Conexion con la base de datos Mongo Correcta`)
+
+  }
+  catch (error){
+      console.log(`Error al conectar con la base de datos: ${error.message}`);
+  }
+}
+
+start();
 
 
 function createUsers(users) {
