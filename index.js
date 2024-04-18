@@ -178,29 +178,29 @@ app.post('/register', async (req, res) => {
 
 
 
-// app.listen(PORT, () => {
-//   console.log(`Servidor escuchando en el puerto ${PORT}`);
-// });
+app.listen(PORT, () => {
+  console.log(`Servidor escuchando en el puerto ${PORT}`);
+});
 
 
 
 //mongo DB
-async function start(){
-  try{
+// async function start(){
+//   try{
      
-      await mongoose.connect(mongodbRoute);
-      app.listen( PORT, () => {
-          console.log(`Api is running on port ${PORT}`);
-      })
-      console.log(`Conexion con la base de datos Mongo Correcta`)
+//       await mongoose.connect(mongodbRoute);
+//       app.listen( PORT, () => {
+//           console.log(`Api is running on port ${PORT}`);
+//       })
+//       console.log(`Conexion con la base de datos Mongo Correcta`)
 
-  }
-  catch (error){
-      console.log(`Error al conectar con la base de datos: ${error.message}`);
-  }
-}
+//   }
+//   catch (error){
+//       console.log(`Error al conectar con la base de datos: ${error.message}`);
+//   }
+// }
 
-start();
+// start();
 
 
 function createUsers(users) {
