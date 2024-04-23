@@ -39,7 +39,8 @@ app.get('/', (req, res) => {
 //get cards
 
 app.get('/cards', async (req, res) => {
-  const query = `SELECT 
+  const query = `
+SELECT 
     Cards.CardsID,
     Cards.Name_en AS Card_Nameen,
     Cards.Name_eu AS Card_Nameeu,
@@ -53,14 +54,14 @@ app.get('/cards', async (req, res) => {
     Cards.border_big AS border_big,
     Cards.img_small AS img_small,
     Cards.img_big AS img_big,
-    jsonb_agg(jsonb_build_object(COALESCE(Attributes.name_en, ''), card_attributes.value)) AS Attributes
-  FROM 
+    jsonb_agg(jsonb_build_object(COALESCE(Attributes.name_en, ''), card_attributes.value) ORDER BY Attributes.name_en) AS Attributes
+FROM 
     Cards
-  LEFT JOIN 
+LEFT JOIN 
     card_attributes ON Cards.CardsID = card_attributes.CardsID
-  LEFT JOIN 
+LEFT JOIN 
     Attributes ON card_attributes.AttributeID = Attributes.AttributeID
-  GROUP BY 
+GROUP BY 
     Cards.CardsID,
     Cards.Name_en,
     Cards.Name_eu,
@@ -74,9 +75,10 @@ app.get('/cards', async (req, res) => {
     Cards.border_big,
     Cards.img_small,
     Cards.img_big
-  ORDER BY 
+ORDER BY 
     Cards.CardsID;
-  `;
+`;
+
   const result = await db.query(query);
   res.send(result.rows);
 });
