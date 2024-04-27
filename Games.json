@@ -1,0 +1,33 @@
+[
+    {
+      "players": [1, 2],
+      "cantidad_de_turnos": 10,
+      "fases": [
+        {"nombre": "Fase1", "cantidad": 3},
+        {"nombre": "Fase2", "cantidad": 2},
+        {"nombre": "Fase3", "cantidad": 5}
+      ],
+      "ataques": [
+        {"nombre": "Cuerpo a Cuerpo", "cantidad": 8},
+        {"nombre": "Distancia", "cantidad": 12}
+      ],
+      "cantidad_de_eventos": 20,
+      "ganador": 1,
+      "fecha": "2024-04-27T00:00:00Z"
+    },
+    {
+      "players": [3, 4],
+      "cantidad_de_turnos": 8,
+      "fases": [
+        {"nombre": "Fase1", "cantidad": 4},
+        {"nombre": "Fase2", "cantidad": 4}
+      ],
+      "ataques": [
+        {"nombre": "Distancia", "cantidad": 10}
+      ],
+      "cantidad_de_eventos": 15,
+      "ganador": 3,
+      "fecha": "2024-04-28T00:00:00Z"
+    }
+  ]
+  
