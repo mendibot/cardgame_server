@@ -3,13 +3,22 @@ import * as db from './db/conexion.js';
 import User from './User.js';
 import bodyParser from "body-parser";
 import mongoose from 'mongoose';
+import Games from './Models/games.js'; 
+import players from './Models/players.js'; 
+
+
 
 const mongodbRoute = process.env.MG_HOST;
-
 const app = express();
 const PORT = process.env.PORT || 3000;
+
 let DBusers;
 let nombreUsuario;
+
+//mongoDB Rutas
+
+
+
 
 
 // Middleware para permitir CORS
@@ -177,30 +186,81 @@ app.post('/register', async (req, res) => {
 });
 
 
+app.use(express.json());
 
-app.listen(PORT, () => {
-  console.log(`Servidor escuchando en el puerto ${PORT}`);
+app.post('/Games', async (req, res) => {
+  try {
+    // Extrae los datos del cuerpo de la solicitud
+    const { players: playerIds, cantidad_de_turnos, fases, ataques, cantidad_de_eventos, ganador, fecha } = req.body;
+
+    // Crea una nueva instancia del modelo de games con los datos recibidos
+    const nuevagames = new Games({
+      players: playerIds,
+      cantidad_de_turnos,
+      fases,
+      ataques,
+      cantidad_de_eventos,
+      ganador,
+      fecha
+    });
+
+    // Guarda la nueva games en la base de datos
+    const gamesGuardada = await nuevagames.save();
+
+    if (gamesGuardada) {
+      console.log("games guardada correctamente");
+      // Aquí puedes realizar cualquier acción adicional si la games se guarda con éxito
+    } else {
+      console.error("Error al guardar la games");
+      // Aquí puedes manejar el caso en el que la games no se haya guardado correctamente
+    }
+    
+    // Actualiza la lista de partidas para cada jugador
+    for (const playerId of playerIds) {
+      try {
+        // Buscar al jugador por su ID y actualizar su lista de partidas
+        await players.updateOne(
+          { "_id": playerId },
+          { "$push": { "partidas": gamesGuardada._id } }
+        );
+        console.log(`Se agregó el ID de la partida al jugador con ID ${playerId}`);
+      } catch (error) {
+        console.error(`Error al actualizar jugadores: ${error}`);
+      }
+    }
+  } catch (error) {
+    console.error(`Error en la ruta POST de Games: ${error}`);
+    res.status(500).json({ error: 'Error interno del servidor' });
+  }
 });
 
 
 
-//mongo DB
-// async function start(){
-//   try{
+
+
+// app.listen(PORT, () => {
+//   console.log(`Servidor escuchando en el puerto ${PORT}`);
+// });
+
+
+
+// mongo DB
+async function start(){
+  try{
      
-//       await mongoose.connect(mongodbRoute);
-//       app.listen( PORT, () => {
-//           console.log(`Api is running on port ${PORT}`);
-//       })
-//       console.log(`Conexion con la base de datos Mongo Correcta`)
+      await mongoose.connect(mongodbRoute);
+      app.listen( PORT, () => {
+          console.log(`Api is running on port ${PORT}`);
+      })
+      console.log(`Conexion con la base de datos Mongo Correcta`)
 
-//   }
-//   catch (error){
-//       console.log(`Error al conectar con la base de datos: ${error.message}`);
-//   }
-// }
+  }
+  catch (error){
+      console.log(`Error al conectar con la base de datos: ${error.message}`);
+  }
+}
 
-// start();
+start();
 
 
 function createUsers(users) {
