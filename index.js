@@ -49,45 +49,51 @@ app.get('/', (req, res) => {
 
 app.get('/cards', async (req, res) => {
   const query = `SELECT 
-    Cards.CardsID,
-    Cards.Name_en AS Card_Nameen,
-    Cards.Name_eu AS Card_Nameeu,
-    Cards.category AS Category,
-    Cards.description_en AS Card_DescriptionEN,
-    Cards.description_eu AS Card_DescriptionEU,
-    Cards.rarity AS Rarity,
-    Cards.type AS Type,
-    Cards.quantity AS quantity,
-    Cards.border_small AS border_small,
-    Cards.border_big AS border_big,
-    Cards.img_small AS img_small,
-    Cards.img_big AS img_big,
-    jsonb_agg(jsonb_build_object(COALESCE(Attributes.name_en, ''), card_attributes.value)) AS Attributes
-  FROM 
-    Cards
-  LEFT JOIN 
-    card_attributes ON Cards.CardsID = card_attributes.CardsID
-  LEFT JOIN 
-    Attributes ON card_attributes.AttributeID = Attributes.AttributeID
-  GROUP BY 
-    Cards.CardsID,
-    Cards.Name_en,
-    Cards.Name_eu,
-    Cards.category,
-    Cards.description_en,
-    Cards.description_eu,
-    Cards.rarity,
-    Cards.type,
-    Cards.quantity,
-    Cards.border_small,
-    Cards.border_big,
-    Cards.img_small,
-    Cards.img_big
-  ORDER BY 
-    Cards.CardsID;
+  Cards.CardsID,
+  Cards.Name_en AS Card_Nameen,
+  Cards.Name_eu AS Card_Nameeu,
+  Cards.category AS Category,
+  Cards.description_en AS Card_DescriptionEN,
+  Cards.description_eu AS Card_DescriptionEU,
+  Cards.rarity AS Rarity,
+  Cards.type AS Type,
+  Cards.quantity AS quantity,
+  Cards.border_small AS border_small,
+  Cards.border_big AS border_big,
+  Cards.img_small AS img_small,
+  Cards.img_big AS img_big,
+  jsonb_agg(
+  jsonb_build_object(
+      'name', COALESCE(Attributes.name_en, ''),
+      'value', card_attributes.value
+  )
+) AS Attributes
+FROM 
+  Cards
+LEFT JOIN 
+  card_attributes ON Cards.CardsID = card_attributes.CardsID
+LEFT JOIN 
+  Attributes ON card_attributes.AttributeID = Attributes.AttributeID
+GROUP BY 
+  Cards.CardsID,
+  Cards.Name_en,
+  Cards.Name_eu,
+  Cards.category,
+  Cards.description_en,
+  Cards.description_eu,
+  Cards.rarity,
+  Cards.type,
+  Cards.quantity,
+  Cards.border_small,
+  Cards.border_big,
+  Cards.img_small,
+  Cards.img_big
+ORDER BY 
+  Cards.CardsID;
   `;
   const result = await db.query(query);
   res.send(result.rows);
+  
 });
 
 app.get('/getusers', async (req, res) => {
@@ -188,6 +194,7 @@ app.post('/register', async (req, res) => {
 
 app.use(express.json());
 
+//mongo DB post
 app.post('/Games', async (req, res) => {
   try {
     // Extrae los datos del cuerpo de la solicitud
@@ -238,29 +245,29 @@ app.post('/Games', async (req, res) => {
 
 
 
-// app.listen(PORT, () => {
-//   console.log(`Servidor escuchando en el puerto ${PORT}`);
-// });
+app.listen(PORT, () => {
+  console.log(`Servidor escuchando en el puerto ${PORT}`);
+});
 
 
 
 // mongo DB
-async function start(){
-  try{
+// async function start(){
+//   try{
      
-      await mongoose.connect(mongodbRoute);
-      app.listen( PORT, () => {
-          console.log(`Api is running on port ${PORT}`);
-      })
-      console.log(`Conexion con la base de datos Mongo Correcta`)
+//       await mongoose.connect(mongodbRoute);
+//       app.listen( PORT, () => {
+//           console.log(`Api is running on port ${PORT}`);
+//       })
+//       console.log(`Conexion con la base de datos Mongo Correcta`)
 
-  }
-  catch (error){
-      console.log(`Error al conectar con la base de datos: ${error.message}`);
-  }
-}
+//   }
+//   catch (error){
+//       console.log(`Error al conectar con la base de datos: ${error.message}`);
+//   }
+// }
 
-start();
+// start();
 
 
 function createUsers(users) {
