@@ -194,6 +194,28 @@ app.post('/register', async (req, res) => {
 
 app.use(express.json());
 
+
+//mongo DB get all games
+app.get('/getGames', async (request, response) => {
+  // players.find({nombre: "ion"}).populate()  //nombreUsuario
+  // Games.find(_id: "662cc3ce12bd4d44c8f6699c")
+  const game = await players.findOne({nombre:"ion"}).populate('partidas')
+  // console.log(game.partidas)
+  response.json(game)
+  // .then(partidas => res.json(partidas))
+  // .catch(err => res.json(err))
+
+});
+
+//Games.find(_id: "662cc3ce12bd4d44c8f6699c")
+
+
+//mongo DB get game data from stored username
+
+
+
+
+
 //mongo DB post
 app.post('/Games', async (req, res) => {
   try {
@@ -245,29 +267,29 @@ app.post('/Games', async (req, res) => {
 
 
 
-app.listen(PORT, () => {
-  console.log(`Servidor escuchando en el puerto ${PORT}`);
-});
+// app.listen(PORT, () => {
+//   console.log(`Servidor escuchando en el puerto ${PORT}`);
+// });
 
 
 
 // mongo DB
-// async function start(){
-//   try{
+async function start(){
+  try{
      
-//       await mongoose.connect(mongodbRoute);
-//       app.listen( PORT, () => {
-//           console.log(`Api is running on port ${PORT}`);
-//       })
-//       console.log(`Conexion con la base de datos Mongo Correcta`)
+      await mongoose.connect(mongodbRoute);
+      app.listen( PORT, () => {
+          console.log(`Api is running on port ${PORT}`);
+      })
+      console.log(`Conexion con la base de datos Mongo Correcta`)
 
-//   }
-//   catch (error){
-//       console.log(`Error al conectar con la base de datos: ${error.message}`);
-//   }
-// }
+  }
+  catch (error){
+      console.log(`Error al conectar con la base de datos: ${error.message}`);
+  }
+}
 
-// start();
+start();
 
 
 function createUsers(users) {

@@ -4,7 +4,7 @@ import mongoose from 'mongoose';
 const jugadorSchema = new mongoose.Schema({
   _id: Number,
   nombre: String,
-  partidas: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Partida' }]
+  partidas: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Games' }]
 });
 
 // Crea el modelo 'Jugador' utilizando el esquema definido
