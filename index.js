@@ -199,7 +199,7 @@ app.use(express.json());
 app.get('/getGames', async (request, response) => {
   // players.find({nombre: "ion"}).populate()  //nombreUsuario
   // Games.find(_id: "662cc3ce12bd4d44c8f6699c")
-  const game = await players.findOne({nombre:"ion"}).populate('partidas')
+  const game = await players.find({nombre:"ion"}).populate('partidas') //findOne es para uno solo y es el primero
   // console.log(game.partidas)
   response.json(game)
   // .then(partidas => res.json(partidas))
