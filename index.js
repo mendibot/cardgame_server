@@ -195,25 +195,14 @@ app.post('/register', async (req, res) => {
 app.use(express.json());
 
 
-//mongo DB get all games
+//mongo DB get all games of stored username player
 app.get('/getGames', async (request, response) => {
-  // players.find({nombre: "ion"}).populate()  //nombreUsuario
-  // Games.find(_id: "662cc3ce12bd4d44c8f6699c")
-  const game = await players.find({nombre:"ion"}).populate('partidas') //findOne es para uno solo y es el primero
-  // console.log(game.partidas)
+  
+  const game = await players.find({nombre:"ion"}).populate('partidas') //nombreUsuario AÑADE DESPUES //findOne es para uno solo y es el primero 
+  console.log("recibida")
   response.json(game)
-  // .then(partidas => res.json(partidas))
-  // .catch(err => res.json(err))
 
 });
-
-//Games.find(_id: "662cc3ce12bd4d44c8f6699c")
-
-
-//mongo DB get game data from stored username
-
-
-
 
 
 //mongo DB post
